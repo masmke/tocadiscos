@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tocadiscos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ===== ESCENARIO: TOCADISCOS ===== -->
+    <main id="stage">
+
+      <div id="ambient-glow"></div>
+
+      <div id="turntable">
+
+        <!-- Vinilo -->
+        <div id="record" class="paused">
+          <div id="vinyl-grooves"></div>
+          <div id="center-label">
+            <img id="album-art" src="" alt="Portada" />
+            <div id="label-fallback">
+              <span id="label-title">--</span>
+              <span id="label-artist">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Espiga central -->
+        <div id="spindle"></div>
+
+        <!-- Brazo tonearm -->
+        <div id="tonearm-assembly" class="resting">
+          <div id="tonearm-pivot"></div>
+          <div id="tonearm-arm"></div>
+          <div id="tonearm-headshell"></div>
+          <div id="tonearm-needle"></div>
+        </div>
+
+      </div><!-- /turntable -->
+
+      <!-- Info de la canción -->
+      <div id="song-info">
+        <div id="song-title">Sin canción cargada</div>
+        <div id="song-artist">--</div>
+      </div>
+
+      <!-- Barra de progreso -->
+      <div id="progress-container">
+        <span id="time-current">0:00</span>
+        <div id="progress-bar">
+          <div id="progress-fill"></div>
+          <div id="progress-thumb"></div>
+        </div>
+        <span id="time-total">0:00</span>
+      </div>
+
+      <!-- Controles de transporte -->
+      <div id="controls">
+        <button id="btn-prev" aria-label="Anterior" title="Anterior (←)">&#9664;&#9664;</button>
+        <button id="btn-play" aria-label="Reproducir" title="Play/Pause (Espacio)">&#9654;</button>
+        <button id="btn-next" aria-label="Siguiente" title="Siguiente (→)">&#9654;&#9654;</button>
+      </div>
+
+      <!-- Volumen -->
+      <div id="volume-container">
+        <span id="vol-icon">&#128266;</span>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.8" />
+      </div>
+
+    </main><!-- /stage -->
+
+    <!-- ===== PANEL DE PLAYLIST ===== -->
+    <aside id="playlist-panel">
+      <div id="playlist-header">
+        <h2>Playlist</h2>
+        <button id="btn-upload">+ Agregar</button>
+        <input type="file" id="file-input"
+               accept=".mp3,.ogg,.wav,.flac,.m4a"
+               multiple hidden />
+      </div>
+
+      <div id="drop-hint">
+        <span>Arrastra canciones aquí<br/>o haz clic en "+ Agregar"</span>
+      </div>
+
+      <ul id="playlist-list"></ul>
+    </aside><!-- /playlist-panel -->
+
+  </div><!-- /app -->
+
+  <script src="app.js"></script>
+</body>
+</html>
